@@ -1,0 +1,49 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="RelatorioClientes" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="19f4e148-ab17-482c-ba82-1b502ab5e454">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<query language="sql"><![CDATA[]]></query>
+	<field name="codCliente" class="java.lang.Integer"/>
+	<field name="nome" class="java.lang.String"/>
+	<field name="contato" class="java.lang.String"/>
+	<field name="observacao" class="java.lang.String"/>
+	<background splitType="Stretch"/>
+	<title height="100" splitType="Stretch">
+		<element kind="staticText" uuid="378dfce6-5b36-46f3-8f03-3005231d3869" x="210" y="30" width="140" height="50" fontName="Arial" fontSize="19.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[RELATÓRIO DE CLIENTES]]></text>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch"/>
+	<columnHeader height="61" splitType="Stretch">
+		<element kind="staticText" uuid="208241f3-b45c-428a-9d12-d6ed90d91e28" x="60" y="10" width="100" height="30" hTextAlign="Center">
+			<text><![CDATA[Código]]></text>
+		</element>
+		<element kind="staticText" uuid="3d33af09-ee2c-43c2-9645-315d9b6e35a4" x="170" y="10" width="100" height="30" hTextAlign="Center">
+			<text><![CDATA[Nome]]></text>
+		</element>
+		<element kind="staticText" uuid="8309ebc3-2c74-450d-a9c1-38eb3214b0bd" x="290" y="10" width="100" height="30" hTextAlign="Center">
+			<text><![CDATA[Contato]]></text>
+		</element>
+		<element kind="staticText" uuid="c25bf271-5c32-48b2-8073-1c930921c14b" x="410" y="10" width="100" height="30" hTextAlign="Center">
+			<text><![CDATA[Observação]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<element kind="textField" uuid="6307d509-c0eb-46fa-8405-8104ce04e0b7" x="60" y="30" width="100" height="80" hTextAlign="Center">
+				<expression><![CDATA[	$F{codCliente}]]></expression>
+			</element>
+			<element kind="textField" uuid="4a746c5a-fb0f-4f49-9e72-0635128ab80b" x="170" y="30" width="100" height="80" hTextAlign="Center">
+				<expression><![CDATA[$F{nome}]]></expression>
+			</element>
+			<element kind="textField" uuid="010d4feb-c351-4a45-9803-b26220373f05" x="290" y="30" width="100" height="80" hTextAlign="Center">
+				<expression><![CDATA[$F{contato}]]></expression>
+			</element>
+			<element kind="textField" uuid="7676e126-5025-4019-9b1e-ec36f11254c7" x="410" y="30" width="100" height="80" hTextAlign="Center">
+				<expression><![CDATA[$F{observacao}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>

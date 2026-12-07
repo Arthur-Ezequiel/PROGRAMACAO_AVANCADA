@@ -31,6 +31,7 @@ DAO\PedidoDAO.class
 Model\ModelUsuarios.class
 Model\ModelPedido.class
 View\ViewCliente.class
+relatorios\RelatorioCliente.class
 View\ViewIngrediente$1.class
 Controller\ControllerIngrediente.class
 DAO\ClienteDAO.class

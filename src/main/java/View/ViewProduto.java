@@ -8,26 +8,25 @@ import Controller.ControllerProduto;
 import Model.ModelProduto;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Artur
  */
 public class ViewProduto extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger =
-            java.util.logging.Logger.getLogger(ViewProduto.class.getName());
+    private static final java.util.logging.Logger logger
+            = java.util.logging.Logger.getLogger(ViewProduto.class.getName());
 
     private ControllerProduto controllerProduto;
-    
+
     /**
      * Creates new form ViewProduto
      */
     public ViewProduto() {
-
-        controllerProduto = new ControllerProduto();
-
         initComponents();
-
+        setTitle("Cadastro de Clientes");
+        controllerProduto = new ControllerProduto();
         carregarTabela();
     }
 
@@ -36,7 +35,7 @@ public class ViewProduto extends javax.swing.JFrame {
         List<ModelProduto> produtos = controllerProduto.listarTodos();
 
         DefaultTableModel modelo = new DefaultTableModel(
-            new Object[]{"Código", "Nome", "Descrição", "Preço", "Em Estoque"}, 0
+                new Object[]{"Código", "Nome", "Descrição", "Preço", "Em Estoque"}, 0
         );
 
         for (ModelProduto produto : produtos) {
@@ -52,7 +51,6 @@ public class ViewProduto extends javax.swing.JFrame {
 
         TableLista.setModel(modelo);
     }
-
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -87,6 +85,8 @@ public class ViewProduto extends javax.swing.JFrame {
 
         LabelNome.setText("Nome");
 
+        TextCodigo.setEditable(false);
+
         LabelDescricao.setText("Descrição");
 
         LabelPreco.setText("Preço");
@@ -111,7 +111,7 @@ public class ViewProduto extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(TableLista);
 
-        BtnCadastrar.setText("Cadastrar");
+        BtnCadastrar.setText("Salvar");
         BtnCadastrar.addActionListener(this::BtnCadastrarActionPerformed);
 
         BtnAlterar.setText("Alterar");

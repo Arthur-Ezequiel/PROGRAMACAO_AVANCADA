@@ -21,11 +21,9 @@ public class ViewIngrediente extends javax.swing.JFrame {
      * Creates new form ViewIngrediente
      */
     public ViewIngrediente() {
-
         controllerIngrediente = new ControllerIngrediente();
-
+        setTitle("Cadastro de Ingredientes");
         initComponents();
-
         carregarTabela();
     }
 
@@ -83,11 +81,13 @@ public class ViewIngrediente extends javax.swing.JFrame {
 
         LabelCodigo.setText("Código");
 
+        TextCodigo.setEditable(false);
+
         LabelNome.setText("Nome");
 
         LabelQuantidade.setText("Quantidade em estoque");
 
-        BtnCadastrar.setText("Cadastrar");
+        BtnCadastrar.setText("Salvar");
         BtnCadastrar.addActionListener(this::BtnCadastrarActionPerformed);
 
         BtnAlterar.setText("Alterar");
@@ -307,10 +307,8 @@ public class ViewIngrediente extends javax.swing.JFrame {
     }//GEN-LAST:event_BtnExcluirActionPerformed
 
     private void BtnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnVoltarActionPerformed
-
         ViewMenu menu = new ViewMenu();
         menu.setVisible(true);
-
         this.dispose();
     }//GEN-LAST:event_BtnVoltarActionPerformed
 

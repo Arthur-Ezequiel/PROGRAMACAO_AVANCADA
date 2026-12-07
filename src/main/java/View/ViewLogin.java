@@ -22,7 +22,7 @@ public class ViewLogin extends javax.swing.JFrame {
      */
     public ViewLogin() {
         initComponents();
-
+        setTitle("Tela de Login");
         controllerUsuarios = new ControllerUsuarios();
     }
 

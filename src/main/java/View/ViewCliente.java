@@ -8,6 +8,10 @@ import Controller.ControllerCliente;
 import Model.ModelCliente;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
+import Relatorios.RelatorioCliente;
+import javax.swing.JOptionPane;
+import java.io.File;
+import java.awt.Desktop;
 
 /**
  *
@@ -25,9 +29,8 @@ public class ViewCliente extends javax.swing.JFrame {
     public ViewCliente() {
 
         initComponents();
-
+        setTitle("Cadastro de Clientes");
         controllerCliente = new ControllerCliente();
-
         carregarTabela();
     }
 
@@ -92,6 +95,7 @@ public class ViewCliente extends javax.swing.JFrame {
         TableLista = new javax.swing.JTable();
         BtnBuscar = new javax.swing.JButton();
         BtnVoltar = new javax.swing.JButton();
+        BtnGerarRelatorio = new javax.swing.JButton();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -114,11 +118,12 @@ public class ViewCliente extends javax.swing.JFrame {
 
         LabelContato.setText("Contato:");
 
+        TextCodigo.setEditable(false);
         TextCodigo.addActionListener(this::TextCodigoActionPerformed);
 
         LabelObservacao.setText("Observação:");
 
-        BtnCadastrar.setText("Cadastrar");
+        BtnCadastrar.setText("Salvar");
         BtnCadastrar.addActionListener(this::BtnCadastrarActionPerformed);
 
         BtnExcluir.setText("Excluir");
@@ -153,6 +158,9 @@ public class ViewCliente extends javax.swing.JFrame {
         BtnVoltar.setText("Voltar");
         BtnVoltar.addActionListener(this::BtnVoltarActionPerformed);
 
+        BtnGerarRelatorio.setText("Gerar relatorio");
+        BtnGerarRelatorio.addActionListener(this::BtnGerarRelatorioActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -171,18 +179,22 @@ public class ViewCliente extends javax.swing.JFrame {
                             .addComponent(TextContato)
                             .addComponent(TextObservacao, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(217, 217, 217)
-                        .addComponent(LabelLista))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(71, 71, 71)
-                        .addComponent(BtnCadastrar)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(71, 71, 71)
+                                .addComponent(BtnCadastrar)
+                                .addGap(18, 18, 18)
+                                .addComponent(BtnAlterar)
+                                .addGap(18, 18, 18)
+                                .addComponent(BtnExcluir))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(217, 217, 217)
+                                .addComponent(LabelLista)))
                         .addGap(18, 18, 18)
-                        .addComponent(BtnAlterar)
-                        .addGap(18, 18, 18)
-                        .addComponent(BtnExcluir)
-                        .addGap(18, 18, 18)
-                        .addComponent(BtnBuscar)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(BtnGerarRelatorio)
+                            .addComponent(BtnBuscar))))
+                .addContainerGap(56, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(0, 26, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -216,8 +228,10 @@ public class ViewCliente extends javax.swing.JFrame {
                     .addComponent(BtnAlterar)
                     .addComponent(BtnBuscar))
                 .addGap(18, 18, 18)
-                .addComponent(LabelLista)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(LabelLista)
+                    .addComponent(BtnGerarRelatorio))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 8, Short.MAX_VALUE)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(BtnVoltar)
@@ -350,6 +364,27 @@ public class ViewCliente extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_BtnVoltarActionPerformed
 
+    private void BtnGerarRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGerarRelatorioActionPerformed
+        RelatorioCliente relatorio = new RelatorioCliente();
+        relatorio.gerarRelatorio();
+
+        File arquivo = new File("RelatorioClientes.pdf");
+
+        JOptionPane.showMessageDialog(this,
+                "Caminho do PDF:\n" + arquivo.getAbsolutePath()
+                + "\n\nArquivo encontrado: " + arquivo.exists()
+                + "\nTamanho: " + arquivo.length() + " bytes");
+
+        if (arquivo.exists() && Desktop.isDesktopSupported()) {
+            try {
+                Desktop.getDesktop().open(arquivo);
+            } catch (Exception e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(this, e.getMessage());
+            }
+        }
+    }//GEN-LAST:event_BtnGerarRelatorioActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -380,6 +415,7 @@ public class ViewCliente extends javax.swing.JFrame {
     private javax.swing.JButton BtnBuscar;
     private javax.swing.JButton BtnCadastrar;
     private javax.swing.JButton BtnExcluir;
+    private javax.swing.JButton BtnGerarRelatorio;
     private javax.swing.JButton BtnVoltar;
     private javax.swing.JLabel LabelCodigo;
     private javax.swing.JLabel LabelContato;

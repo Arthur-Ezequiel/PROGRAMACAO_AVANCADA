@@ -17,6 +17,7 @@ public class ViewMenu extends javax.swing.JFrame {
      */
     public ViewMenu() {
         initComponents();
+        setTitle("Menu");
     }
 
     /**
@@ -34,6 +35,7 @@ public class ViewMenu extends javax.swing.JFrame {
         LabelProdutos = new javax.swing.JLabel();
         BtnIngrediente = new javax.swing.JButton();
         LabelIngredientes = new javax.swing.JLabel();
+        BtnFechar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -52,27 +54,36 @@ public class ViewMenu extends javax.swing.JFrame {
 
         LabelIngredientes.setText("Ingredientes");
 
+        BtnFechar.setText("Fechar");
+        BtnFechar.addActionListener(this::BtnFecharActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(121, 121, 121)
-                        .addComponent(BrnIrParaClientes)
-                        .addGap(18, 18, 18)
-                        .addComponent(BtnIrParaProdutos)
-                        .addGap(18, 18, 18)
-                        .addComponent(BtnIngrediente))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(136, 136, 136)
-                        .addComponent(LabelClientes)
-                        .addGap(46, 46, 46)
-                        .addComponent(LabelProdutos)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(LabelIngredientes)))
-                .addContainerGap(127, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(121, 121, 121)
+                                .addComponent(BrnIrParaClientes)
+                                .addGap(18, 18, 18)
+                                .addComponent(BtnIrParaProdutos)
+                                .addGap(18, 18, 18)
+                                .addComponent(BtnIngrediente))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(136, 136, 136)
+                                .addComponent(LabelClientes)
+                                .addGap(46, 46, 46)
+                                .addComponent(LabelProdutos)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(LabelIngredientes)))
+                        .addGap(0, 121, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(BtnFechar)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -87,7 +98,9 @@ public class ViewMenu extends javax.swing.JFrame {
                     .addComponent(BrnIrParaClientes)
                     .addComponent(BtnIrParaProdutos)
                     .addComponent(BtnIngrediente))
-                .addContainerGap(372, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 343, Short.MAX_VALUE)
+                .addComponent(BtnFechar)
+                .addContainerGap())
         );
 
         pack();
@@ -96,20 +109,24 @@ public class ViewMenu extends javax.swing.JFrame {
     private void BrnIrParaClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BrnIrParaClientesActionPerformed
         ViewCliente tela = new ViewCliente();
         tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_BrnIrParaClientesActionPerformed
 
     private void BtnIrParaProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnIrParaProdutosActionPerformed
         ViewProduto tela = new ViewProduto();
         tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_BtnIrParaProdutosActionPerformed
 
     private void BtnIngredienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnIngredienteActionPerformed
-
         ViewIngrediente tela = new ViewIngrediente();
         tela.setVisible(true);
-
         this.dispose();
     }//GEN-LAST:event_BtnIngredienteActionPerformed
+
+    private void BtnFecharActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnFecharActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_BtnFecharActionPerformed
 
     /**
      * @param args the command line arguments
@@ -138,6 +155,7 @@ public class ViewMenu extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BrnIrParaClientes;
+    private javax.swing.JButton BtnFechar;
     private javax.swing.JButton BtnIngrediente;
     private javax.swing.JButton BtnIrParaProdutos;
     private javax.swing.JLabel LabelClientes;

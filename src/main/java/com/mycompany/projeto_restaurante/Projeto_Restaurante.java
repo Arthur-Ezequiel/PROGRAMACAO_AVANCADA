@@ -1,8 +1,10 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
-
 package com.mycompany.projeto_restaurante;
+
+import javax.swing.SwingUtilities;
+import View.ViewLogin;
 
 /**
  *
@@ -11,6 +13,9 @@ package com.mycompany.projeto_restaurante;
 public class Projeto_Restaurante {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        SwingUtilities.invokeLater(() -> {
+            ViewLogin tela = new ViewLogin();
+            tela.setVisible(true);
+        });
     }
 }

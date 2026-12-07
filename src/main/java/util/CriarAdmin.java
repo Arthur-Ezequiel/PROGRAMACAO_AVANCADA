@@ -12,10 +12,5 @@ public class CriarAdmin {
 
     public static void main(String[] args) throws Exception {
 
-        String senha = "admin123";
-
-        String hash = SegurancaSenha.gerarHash(senha.toCharArray());
-
-        System.out.println(hash);
-    }
+}
 }
